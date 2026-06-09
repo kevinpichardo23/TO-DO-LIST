@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-page: #e8eef2;
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-soft: #475569;
+    
+    --brand-primary: #3b82f6;
+    --brand-secondary: #8b5cf6;
+    --brand-accent: #10b981;
+    
+    --danger: #f43f5e;
+    --warning: #f59e0b;
+    
+    --shadow-ambient: rgba(15, 23, 42, 0.04);
+    --shadow-direct: rgba(15, 23, 42, 0.08);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-page);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+    color: var(--text-main);
+    margin: 0;
+    padding: clamp(20px, 5vw, 60px) 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.contenedor {
+    background: var(--surface);
+    padding: clamp(24px, 5vw, 48px);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 
+        0 4px 6px -1px var(--shadow-ambient),
+        0 20px 25px -5px var(--shadow-direct),
+        0 0 0 1px rgba(255,255,255,0.8) inset;
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contenedor::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary), var(--brand-accent));
+    z-index: -1;
+    border-radius: 30px;
+    opacity: 0.15;
+    filter: blur(12px);
+    transition: opacity 0.3s ease;
+}
+
+.contenedor:hover::before {
+    opacity: 0.25;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 40px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--text-main) 0%, #334155 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.entrada {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+#tareaInput {
+    flex: 1;
+    padding: 16px 24px;
+    background: #f8fafc;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--text-main);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#tareaInput::placeholder {
+    color: #94a3b8;
+}
+
+#tareaInput:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 
+        0 0 0 4px rgba(59, 130, 246, 0.1),
+        inset 0 2px 4px rgba(0,0,0,0.01);
+}
+
+button {
+    padding: 16px 28px;
+    font-size: 16px;
+    font-family: inherit;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+#btnAgregar {
+    background: linear-gradient(135deg, var(--brand-primary), #2563eb);
+    color: white;
+    box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.5);
+}
+
+#btnActualizar {
+    background: linear-gradient(135deg, var(--brand-secondary), #7c3aed);
+    color: white;
+    box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.5);
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+
+button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+#btnAgregar:hover {
+    box-shadow: 0 12px 24px -6px rgba(59, 130, 246, 0.6);
+}
+
+#btnActualizar:hover {
+    box-shadow: 0 12px 24px -6px rgba(139, 92, 246, 0.6);
+}
+
+#listaTareas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#listaTareas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    padding: 20px 24px;
+    border-radius: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+    animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: top center;
+    transition: all 0.2s ease;
+}
+
+#listaTareas li:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+}
+
+.texto {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-soft);
+    line-height: 1.5;
+    word-break: break-word;
+    margin-right: 20px;
+}
+
+.botones {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.editar, .eliminar {
+    padding: 10px 18px;
+    font-size: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.editar {
+    color: var(--warning);
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.editar:hover {
+    background: var(--warning);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.eliminar {
+    color: var(--danger);
+    background: rgba(244, 63, 94, 0.08);
+}
+
+.eliminar:hover {
+    background: var(--danger);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px) scale(0.98); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
